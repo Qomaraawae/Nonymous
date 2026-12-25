@@ -69,16 +69,10 @@ export default async function HomePage() {
             ) : (
               <>
                 <Link
-                  href="/register"
+                  href="/login"
                   className="w-full sm:w-auto px-8 py-3 bg-blue-600 text-white font-medium rounded-full hover:bg-blue-700 transition shadow-lg shadow-blue-600/20"
                 >
-                  Mulai Gratis
-                </Link>
-                <Link
-                  href="/login"
-                  className="w-full sm:w-auto px-8 py-3 bg-white text-gray-700 font-medium rounded-full border border-gray-200 hover:border-gray-300 transition"
-                >
-                  Sudah punya akun
+                  Login
                 </Link>
               </>
             )}
