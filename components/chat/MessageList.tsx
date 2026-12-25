@@ -33,8 +33,8 @@ export default function MessageList({
 
   if (messages.length === 0) {
     return (
-      <div className="flex-1 flex items-center justify-center bg-gray-50">
-        <div className="text-center">
+      <div className="flex-1 flex items-center justify-center bg-gray-50 min-h-0">
+        <div className="text-center px-4">
           <div className="text-5xl mb-3">💬</div>
           <p className="text-gray-400 text-sm">
             Belum ada pesan. Mulai percakapan!
@@ -47,7 +47,7 @@ export default function MessageList({
   let lastDate = "";
 
   return (
-    <div className="flex-1 overflow-y-auto bg-gray-50 p-4 space-y-3">
+    <div className="flex-1 overflow-y-auto bg-gray-50 p-3 sm:p-4 space-y-3 min-h-0">
       {messages.map((msg) => {
         const isOwn = msg.user_id === currentUserId;
         const msgDate = formatDate(msg.created_at);
@@ -66,15 +66,15 @@ export default function MessageList({
               </div>
             )}
 
-            <div className={`flex gap-2.5 ${isOwn ? "flex-row-reverse" : ""}`}>
-              <div className="w-9 h-9 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 text-white flex items-center justify-center text-sm font-semibold shrink-0">
+            <div className={`flex gap-2 sm:gap-2.5 ${isOwn ? "flex-row-reverse" : ""}`}>
+              <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 text-white flex items-center justify-center text-xs sm:text-sm font-semibold shrink-0">
                 {msg.profiles?.username?.charAt(0).toUpperCase() ?? "?"}
               </div>
 
               <div
                 className={`flex flex-col ${
                   isOwn ? "items-end" : "items-start"
-                } max-w-[70%]`}
+                } max-w-[85%] sm:max-w-[70%]`}
               >
                 <div className="flex items-baseline gap-2 mb-1 px-1">
                   <span className="text-xs font-semibold text-gray-700">

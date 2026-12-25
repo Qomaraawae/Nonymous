@@ -61,6 +61,7 @@ export default function RoomView({
   const router = useRouter();
   const supabase = createClient();
   const [messages, setMessages] = useState<Message[]>(initialMessages);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const onlineUsers = usePresence(roomId, currentUserId, currentUsername);
   const { typingUsers, sendTyping } = useTyping(
@@ -122,13 +123,9 @@ export default function RoomView({
             return [...prev, newMessage];
           });
 
-          // Cek apakah pesan dari orang lain
           const isFromOther = payload.new.user_id !== currentUserId;
           const isTabHidden = document.visibilityState !== "visible";
 
-          // Notifikasi OS kalau:
-          // 1. Pesan dari orang lain
-          // 2. Tab tidak aktif (background / minimize)
           if (isFromOther && isTabHidden) {
             const senderName = profile?.username ?? "Seseorang";
             const preview =
@@ -143,7 +140,6 @@ export default function RoomView({
               badge: "/notification-icon.png",
             });
 
-            // Klik notif → fokus tab + redirect ke DM
             if (notif) {
               notif.onclick = () => {
                 window.focus();
@@ -153,7 +149,6 @@ export default function RoomView({
             }
           }
 
-          // Mark as read kalau tab aktif
           if (isFromOther && document.visibilityState === "visible") {
             markCurrentAsRead();
           }
@@ -216,18 +211,35 @@ export default function RoomView({
   };
 
   return (
-    <div className="h-screen flex bg-gray-50">
-      <aside className="w-64 shrink-0 hidden md:block">
+    <div className="h-dvh flex bg-gray-50 overflow-hidden">
+      {/* Overlay mobile */}
+      {sidebarOpen && (
+        <div
+          className="fixed inset-0 bg-black/40 z-40 md:hidden"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+
+      {/* Sidebar: drawer di mobile, static di desktop */}
+      <aside
+        className={`
+          fixed md:static inset-y-0 left-0 z-50
+          w-72 md:w-64 shrink-0
+          transform transition-transform duration-200 ease-out
+          ${sidebarOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"}
+        `}
+      >
         <DMList conversations={conversations} currentUserId={currentUserId} />
       </aside>
 
-      <main className="flex-1 flex flex-col min-w-0">
+      <main className="flex-1 flex flex-col min-w-0 min-h-0">
         <DMHeader
           roomId={roomId}
           otherUsername={otherUser.username}
           currentUsername={currentUsername}
           onlineCount={onlineUsers.length}
           onlineUsers={onlineUsers}
+          onMenuClick={() => setSidebarOpen(true)}
         />
         <MessageList
           messages={messages}
